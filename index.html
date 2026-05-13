@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Gros Gars 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+–green: #2d5a27;
+–green-light: #4a8c3f;
+–green-pale: #e8f0e6;
+–gold: #b8942a;
+–gold-light: #d4ac3a;
+–gold-pale: #fdf6e3;
+–brown: #5c3d1e;
+–brown-light: #8b5e3c;
+–navy: #1a2e4a;
+–navy-light: #2d4a6e;
+–cream: #fafaf5;
+–white: #ffffff;
+–border: #d4c9a8;
+–shadow: rgba(44,62,30,0.12);
+}
+
+- { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+font-family: ‘Source Sans 3’, sans-serif;
+background: var(–cream);
+color: var(–brown);
+min-height: 100vh;
+}
+
+.header {
+background: var(–white);
+border-bottom: 3px solid var(–green);
+padding: 1.2rem 1rem 0;
+position: sticky; top: 0; z-index: 100;
+box-shadow: 0 2px 12px var(–shadow);
+}
+
+.header-top {
+display: flex; align-items: center; justify-content: center;
+gap: 0.75rem; margin-bottom: 0.5rem;
+}
+
+.title-main {
+font-family: ‘Playfair Display’, serif;
+font-size: 1.5rem; font-weight: 900;
+color: var(–green); letter-spacing: 0.02em; line-height: 1; text-align: center;
+}
+
+.title-sub {
+font-size: 0.62rem; font-weight: 700; color: var(–gold);
+letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.15rem; text-align: center;
+}
+
+.score-banner {
+display: flex; align-items: center; justify-content: space-between;
+background: var(–green); margin: 0.75rem -1rem 0; padding: 0.6rem 1.2rem;
+}
+
+.team-score { text-align: center; }
+.team-score-name { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.1rem; }
+.team-score-pts { font-family: ‘Playfair Display’, serif; font-size: 2.2rem; font-weight: 900; line-height: 1; color: rgba(255,255,255,0.85); }
+.team-score-pts.leading { color: var(–gold-light); }
+.score-divider { text-align: center; }
+.score-vs { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 700; }
+.score-label { font-size: 0.5rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.1rem; }
+.leader-badge { font-size: 0.5rem; font-weight: 700; color: var(–gold-light); margin-top: 0.1rem; min-height: 0.75rem; }
+
+.nav {
+display: flex; overflow-x: auto; background: var(–white);
+border-bottom: 2px solid var(–border); padding: 0 0.5rem;
+scrollbar-width: none; margin: 0 -1rem;
+}
+.nav::-webkit-scrollbar { display: none; }
+.nav-btn {
+flex-shrink: 0; padding: 0.6rem 0.8rem;
+font-family: ‘Source Sans 3’, sans-serif; font-size: 0.63rem; font-weight: 700;
+letter-spacing: 0.07em; text-transform: uppercase; background: none; border: none;
+cursor: pointer; color: #999; border-bottom: 3px solid transparent;
+margin-bottom: -2px; transition: all 0.15s; white-space: nowrap;
+}
+.nav-btn.active { color: var(–green); border-bottom-color: var(–green); }
+.nav-btn:hover:not(.active) { color: var(–brown-light); }
+
+.content { padding: 1rem; max-width: 480px; margin: 0 auto; }
+.section { display: none; }
+.section.active { display: block; }
+
+.round-header {
+background: var(–white); border: 1px solid var(–border); border-radius: 10px;
+padding: 0.75rem 1rem; margin-bottom: 1rem;
+display: flex; justify-content: space-between; align-items: center;
+box-shadow: 0 1px 4px var(–shadow);
+}
+.round-title { font-family: ‘Playfair Display’, serif; font-size: 1rem; font-weight: 700; color: var(–green); }
+.round-format { font-size: 0.58rem; color: var(–brown-light); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.15rem; }
+.round-score-display { display: flex; align-items: center; gap: 0.3rem; }
+.round-score-a { font-family: ‘Playfair Display’, serif; font-size: 1.4rem; font-weight: 900; color: var(–green); min-width: 1.5rem; text-align: center; }
+.round-score-b { font-family: ‘Playfair Display’, serif; font-size: 1.4rem; font-weight: 900; color: var(–navy); min-width: 1.5rem; text-align: center; }
+.round-score-sep { color: #ccc; font-size: 0.8rem; }
+.round-score-label { font-size: 0.5rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.1rem; text-align: center; }
+
+.match-card {
+background: var(–white); border: 1px solid var(–border); border-radius: 10px;
+margin-bottom: 0.75rem; overflow: hidden; box-shadow: 0 1px 4px var(–shadow);
+}
+.match-header {
+display: flex; align-items: center; justify-content: space-between;
+padding: 0.7rem 0.9rem; cursor: pointer; user-select: none;
+background: var(–white); transition: background 0.1s;
+}
+.match-header:hover { background: var(–green-pale); }
+.match-label { font-size: 0.58rem; font-weight: 700; color: var(–gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+.match-names { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+.match-name-input {
+font-family: ‘Source Sans 3’, sans-serif; font-size: 0.75rem; font-weight: 700;
+background: none; border: none; border-bottom: 1.5px solid var(–border);
+outline: none; width: 5.5rem; padding: 0.05rem 0.1rem; cursor: text; transition: border-color 0.15s;
+}
+.match-name-input:focus { border-bottom-color: var(–gold); }
+.match-name-a { color: var(–green); }
+.match-name-b { color: var(–navy); }
+.match-vs { font-size: 0.6rem; color: #bbb; }
+
+.match-live { display: flex; flex-direction: column; align-items: flex-end; gap: 0.15rem; }
+.match-live-scores { display: flex; align-items: center; gap: 0.35rem; }
+.match-live-a { font-family: ‘Playfair Display’, serif; font-size: 1.3rem; font-weight: 900; color: var(–green); min-width: 1.3rem; text-align: center; }
+.match-live-b { font-family: ‘Playfair Display’, serif; font-size: 1.3rem; font-weight: 900; color: var(–navy); min-width: 1.3rem; text-align: center; }
+.match-live-sep { color: #ccc; font-size: 0.75rem; }
+.match-status { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; color: #aaa; text-align: right; }
+.match-status.status-a { color: var(–green); }
+.match-status.status-b { color: var(–navy); }
+.match-status.status-carry { color: var(–gold); }
+.match-chevron { font-size: 0.6rem; color: #bbb; margin-left: 0.4rem; }
+
+.holes-panel { display: none; background: #f7f5ef; border-top: 1px solid var(–border); padding: 0.6rem 0.75rem 0.75rem; }
+.holes-panel.open { display: block; }
+
+.nine-label {
+font-size: 0.58rem; font-weight: 700; color: var(–gold);
+text-transform: uppercase; letter-spacing: 0.1em;
+margin: 0.5rem 0 0.35rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(–border);
+}
+.nine-label:first-child { margin-top: 0; }
+
+.hole-row {
+display: flex; align-items: center; gap: 0.4rem;
+padding: 0.22rem 0; border-bottom: 1px solid rgba(0,0,0,0.04);
+}
+.hole-row:last-child { border-bottom: none; }
+.hole-num { font-size: 0.65rem; color: #bbb; font-weight: 700; font-family: monospace; min-width: 1.3rem; text-align: center; }
+.hole-btns { display: flex; gap: 0.22rem; flex: 1; }
+
+.wbtn {
+flex: 1; padding: 0.3rem 0.1rem; font-size: 0.65rem; font-weight: 700;
+border-radius: 5px; border: 2px solid transparent; cursor: pointer;
+transition: all 0.12s; font-family: ‘Source Sans 3’, sans-serif; text-align: center; line-height: 1.2;
+}
+.wbtn-a { background: var(–green-pale); color: var(–green); border-color: rgba(45,90,39,0.25); }
+.wbtn-a.active { background: var(–green); color: white; border-color: var(–green); }
+.wbtn-tie { background: var(–gold-pale); color: var(–gold); border-color: rgba(184,148,42,0.25); }
+.wbtn-tie.active { background: var(–gold); color: white; border-color: var(–gold); }
+.wbtn-b { background: #eef0f6; color: var(–navy); border-color: rgba(26,46,74,0.2); }
+.wbtn-b.active { background: var(–navy); color: white; border-color: var(–navy); }
+
+.beer-cell { display: flex; align-items: center; gap: 0.3rem; }
+.beer-team { display: flex; align-items: center; gap: 0.15rem; }
+.beer-dot { width: 6px; height: 6px; border-radius: 50%; }
+.beer-dot-a { background: var(–green); }
+.beer-dot-b { background: var(–navy); }
+.beer-btn {
+width: 1.15rem; height: 1.15rem; border-radius: 50%; border: 1.5px solid var(–gold);
+background: none; color: var(–gold); font-size: 0.7rem; font-weight: 900;
+cursor: pointer; display: flex; align-items: center; justify-content: center; line-height: 1; padding: 0;
+}
+.beer-btn:active { background: var(–gold-pale); }
+.beer-val { font-size: 0.65rem; font-weight: 700; color: var(–brown); min-width: 0.7rem; text-align: center; }
+.beer-sep { font-size: 0.55rem; color: #ccc; }
+
+.scoreboard-hero {
+background: var(–green); border-radius: 12px; padding: 1.5rem 1rem;
+text-align: center; margin-bottom: 1.25rem; box-shadow: 0 4px 16px var(–shadow);
+}
+.scoreboard-label { font-size: 0.55rem; color: rgba(255,255,255,0.5); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+.scoreboard-scores { display: flex; justify-content: center; align-items: center; gap: 1.5rem; }
+.sb-team { text-align: center; }
+.sb-team-name { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.3rem; }
+.sb-pts { font-family: ‘Playfair Display’, serif; font-size: 3.5rem; font-weight: 900; line-height: 1; color: white; }
+.sb-pts.leading { color: var(–gold-light); }
+.sb-pts-sub { font-size: 0.55rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+.sb-sep { color: rgba(255,255,255,0.2); font-size: 2rem; font-weight: 100; }
+.sb-leader { margin-top: 0.75rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(–gold-light); }
+
+.rounds-table { background: var(–white); border: 1px solid var(–border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px var(–shadow); }
+.rounds-table-header { display: grid; grid-template-columns: 1fr 2.5rem 1rem 2.5rem; padding: 0.5rem 0.9rem; background: var(–green-pale); border-bottom: 1px solid var(–border); gap: 0.3rem; align-items: center; }
+.rt-col { font-size: 0.55rem; font-weight: 700; color: var(–green); text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+.rt-col:first-child { text-align: left; }
+.rounds-table-row { display: grid; grid-template-columns: 1fr 2.5rem 1rem 2.5rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid rgba(0,0,0,0.05); gap: 0.3rem; align-items: center; }
+.rounds-table-row:last-child { border-bottom: none; }
+.rounds-table-row.total-row { background: var(–green-pale); }
+.rt-name { font-size: 0.72rem; font-weight: 700; color: var(–brown); }
+.rt-format { font-size: 0.57rem; color: #aaa; margin-top: 0.05rem; }
+.rt-score-a { font-size: 1rem; font-weight: 900; color: var(–green); font-family: ‘Playfair Display’, serif; text-align: center; }
+.rt-score-b { font-size: 1rem; font-weight: 900; color: var(–navy); font-family: ‘Playfair Display’, serif; text-align: center; }
+.rt-sep { color: #ccc; font-size: 0.7rem; text-align: center; }
+
+.setup-section { background: var(–white); border: 1px solid var(–border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(–shadow); }
+.setup-title { font-size: 0.6rem; font-weight: 700; color: var(–gold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+.setup-field { margin-bottom: 0.6rem; }
+.setup-label { font-size: 0.6rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; display: block; }
+.setup-input { width: 100%; padding: 0.45rem 0.6rem; font-family: ‘Source Sans 3’, sans-serif; font-size: 0.82rem; font-weight: 600; background: var(–cream); border: 1.5px solid var(–border); border-radius: 6px; outline: none; color: var(–brown); transition: border-color 0.15s; }
+.setup-input:focus { border-color: var(–green); }
+
+.rules-card { background: var(–white); border: 1px solid var(–border); border-radius: 10px; overflow: hidden; }
+.rules-round { padding: 0.75rem 1rem; border-bottom: 1px solid var(–border); }
+.rules-round:last-child { border-bottom: none; }
+.rules-round-name { font-family: ‘Playfair Display’, serif; font-size: 0.9rem; font-weight: 700; color: var(–green); margin-bottom: 0.2rem; }
+.rules-round-format { font-size: 0.62rem; color: var(–brown-light); line-height: 1.5; }
+
+.footer { text-align: center; padding: 1.5rem 1rem; font-size: 0.6rem; color: #ccc; letter-spacing: 0.08em; }
+</style>
+
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span>⛳</span>
+    <div>
+      <div class="title-main">Golf Gros Gars</div>
+      <div class="title-sub">Ryder Cup Style · 2026</div>
+    </div>
+    <span>🏌️</span>
+  </div>
+  <div class="score-banner">
+    <div class="team-score">
+      <div class="team-score-name" id="banner-name-a">Équipe A</div>
+      <div class="team-score-pts" id="banner-pts-a">0</div>
+      <div class="leader-badge" id="banner-lead-a"></div>
+    </div>
+    <div class="score-divider">
+      <div class="score-vs">VS</div>
+      <div class="score-label">trous gagnés</div>
+    </div>
+    <div class="team-score">
+      <div class="team-score-name" id="banner-name-b">Équipe B</div>
+      <div class="team-score-pts" id="banner-pts-b">0</div>
+      <div class="leader-badge" id="banner-lead-b"></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showTab('board',this)">🏆 Tableau</button>
+    <button class="nav-btn" onclick="showTab('r1',this)">R1 Vegas</button>
+    <button class="nav-btn" onclick="showTab('r2',this)">R2 Beer</button>
+    <button class="nav-btn" onclick="showTab('r3',this)">R3 1v1</button>
+    <button class="nav-btn" onclick="showTab('r4',this)">R4 Finale</button>
+    <button class="nav-btn" onclick="showTab('setup',this)">⚙️</button>
+  </nav>
+</div>
+
+<div class="content">
+
+  <div class="section active" id="tab-board">
+    <div class="scoreboard-hero">
+      <div class="scoreboard-label">Score total · Golf Gros Gars 2026</div>
+      <div class="scoreboard-scores">
+        <div class="sb-team">
+          <div class="sb-team-name" id="sb-name-a">Équipe A</div>
+          <div class="sb-pts" id="sb-pts-a">0</div>
+          <div class="sb-pts-sub">trous gagnés</div>
+        </div>
+        <div class="sb-sep">—</div>
+        <div class="sb-team">
+          <div class="sb-team-name" id="sb-name-b">Équipe B</div>
+          <div class="sb-pts" id="sb-pts-b">0</div>
+          <div class="sb-pts-sub">trous gagnés</div>
+        </div>
+      </div>
+      <div class="sb-leader" id="sb-leader">⛳ Que le meilleur gagne</div>
+    </div>
+    <div class="rounds-table">
+      <div class="rounds-table-header">
+        <div class="rt-col" style="text-align:left">Ronde</div>
+        <div class="rt-col" id="rt-head-a">A</div>
+        <div class="rt-col">—</div>
+        <div class="rt-col" id="rt-head-b">B</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Vendredi AM</div><div class="rt-format">Vegas · 3 duos</div></div>
+        <div class="rt-score-a" id="rt-r1-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r1-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Vendredi PM</div><div class="rt-format">Beer Ball · 3 duos</div></div>
+        <div class="rt-score-a" id="rt-r2-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r2-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Samedi</div><div class="rt-format">1v1 · 6 singles</div></div>
+        <div class="rt-score-a" id="rt-r3-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r3-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Dimanche</div><div class="rt-format">Drive Switch · 3 duos</div></div>
+        <div class="rt-score-a" id="rt-r4-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r4-b">0</div>
+      </div>
+      <div class="rounds-table-row total-row">
+        <div><div class="rt-name" style="color:var(--green)">TOTAL</div><div class="rt-format">Weekend complet</div></div>
+        <div class="rt-score-a" id="rt-total-a" style="font-size:1.15rem">0</div>
+        <div class="rt-sep">—</div>
+        <div class="rt-score-b" id="rt-total-b" style="font-size:1.15rem">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="tab-r1"></div>
+  <div class="section" id="tab-r2"></div>
+  <div class="section" id="tab-r3"></div>
+  <div class="section" id="tab-r4"></div>
+
+  <div class="section" id="tab-setup">
+    <div class="setup-section">
+      <div class="setup-title">⛳ Équipe A</div>
+      <div class="setup-field">
+        <label class="setup-label">Nom de l'équipe</label>
+        <input class="setup-input" id="setup-name-a" value="Équipe A" oninput="updateTeamName('a',this.value)">
+      </div>
+      <div class="setup-field">
+        <label class="setup-label">Capitaine</label>
+        <input class="setup-input" placeholder="Capitaine A">
+      </div>
+    </div>
+    <div class="setup-section">
+      <div class="setup-title" style="color:var(--navy)">🏌️ Équipe B</div>
+      <div class="setup-field">
+        <label class="setup-label">Nom de l'équipe</label>
+        <input class="setup-input" id="setup-name-b" value="Équipe B" oninput="updateTeamName('b',this.value)">
+      </div>
+      <div class="setup-field">
+        <label class="setup-label">Capitaine</label>
+        <input class="setup-input" placeholder="Capitaine B">
+      </div>
+    </div>
+    <div class="setup-section">
+      <div class="setup-title">📋 Règles</div>
+      <div class="rules-card">
+        <div class="rules-round">
+          <div class="rules-round-name">Vendredi AM — Vegas</div>
+          <div class="rules-round-format">3 duos vs 3 duos · Match play par trou · Carry over sur égalité</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Vendredi PM — Beer Ball</div>
+          <div class="rules-round-format">Le duo chugge ensemble avant le départ · -1 coup ce trou · Max 3x par 9 · Safety Driver = 1 mulligan par 9 (départ seulement)</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Samedi — 1v1 Match Play</div>
+          <div class="rules-round-format">6 singles individuels · Carry over sur égalité</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Dimanche — Drive Switch Shamble</div>
+          <div class="rules-round-format">Les 2 joueurs drivrent · Échangent leurs balles · Meilleur score du duo compte · Carry over sur égalité</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">⛳ Golf Gros Gars 2026 · Ryder Cup Style</div>
+
+<script>
+const ROUNDS = {
+  r1: { title:'Vendredi AM — Vegas', format:'3 duos vs 3 duos · Carry over', count:3, beer:false, label:'Duo' },
+  r2: { title:'Vendredi PM — Beer Ball', format:'3 duos vs 3 duos · Chugs actifs', count:3, beer:true, label:'Duo' },
+  r3: { title:'Samedi — 1v1 Match Play', format:'6 singles · Carry over', count:6, beer:false, label:'Match' },
+  r4: { title:'Dimanche — Drive Switch', format:'3 duos vs 3 duos · Carry over', count:3, beer:false, label:'Duo' },
+};
+
+const teamNames = { a:'Équipe A', b:'Équipe B' };
+
+// holes[rk][mi][hi] = 'a' | 'tie' | 'b' | null
+const holes = {};
+// beers[rk][mi][hi] = { a:0, b:0 }
+const beers = {};
+
+Object.keys(ROUNDS).forEach(rk => {
+  const n = ROUNDS[rk].count;
+  holes[rk] = Array.from({length:n}, () => new Array(18).fill(null));
+  beers[rk] = Array.from({length:n}, () => Array.from({length:18}, () => ({a:0,b:0})));
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function updateTeamName(team, val) {
+  teamNames[team] = val || (team==='a' ? 'Équipe A' : 'Équipe B');
+  const short = teamNames[team].substring(0,5);
+  document.getElementById('banner-name-'+team).textContent = teamNames[team];
+  document.getElementById('sb-name-'+team).textContent = teamNames[team];
+  document.getElementById('rt-head-'+team).textContent = teamNames[team];
+  document.querySelectorAll('.match-name-'+team).forEach(el => el.placeholder = teamNames[team]);
+  document.querySelectorAll('.wbtn-'+team).forEach(el => el.textContent = '+1 '+short);
+  refreshScoreboard();
+}
+
+function calcRound(rk) {
+  let a=0, b=0;
+  holes[rk].forEach(mh => mh.forEach(h => { if(h==='a') a++; else if(h==='b') b++; }));
+  return {a,b};
+}
+
+function calcMatch(rk, mi) {
+  let a=0, b=0;
+  holes[rk][mi].forEach(h => { if(h==='a') a++; else if(h==='b') b++; });
+  return {a,b};
+}
+
+function getStatus(rk, mi) {
+  const {a,b} = calcMatch(rk,mi);
+  const played = holes[rk][mi].filter(h=>h!==null).length;
+  if (!played) return {text:'Pas commencé', cls:''};
+  if (a===b) return {text:`Égalité · ${a} — ${b}`, cls:'status-carry'};
+  const diff = Math.abs(a-b);
+  if (a>b) return {text:`${teamNames.a} +${diff}`, cls:'status-a'};
+  return {text:`${teamNames.b} +${diff}`, cls:'status-b'};
+}
+
+function refreshMatch(rk, mi) {
+  const {a,b} = calcMatch(rk,mi);
+  const st = getStatus(rk,mi);
+  const la = document.getElementById(`lv-${rk}-${mi}-a`);
+  const lb = document.getElementById(`lv-${rk}-${mi}-b`);
+  const ls = document.getElementById(`lv-${rk}-${mi}-s`);
+  if(la) la.textContent = a;
+  if(lb) lb.textContent = b;
+  if(ls) { ls.textContent = st.text; ls.className = 'match-status '+st.cls; }
+  const rs = calcRound(rk);
+  const ra = document.getElementById(`${rk}-ra`);
+  const rb = document.getElementById(`${rk}-rb`);
+  if(ra) ra.textContent = rs.a;
+  if(rb) rb.textContent = rs.b;
+}
+
+function refreshScoreboard() {
+  const totals = Object.keys(ROUNDS).map(rk => calcRound(rk));
+  const tA = totals.reduce((s,r)=>s+r.a,0);
+  const tB = totals.reduce((s,r)=>s+r.b,0);
+
+  ['a','b'].forEach(t => {
+    const pts = t==='a'?tA:tB;
+    const opp = t==='a'?tB:tA;
+    const banner = document.getElementById(`banner-pts-${t}`);
+    const sb = document.getElementById(`sb-pts-${t}`);
+    const lead = document.getElementById(`banner-lead-${t}`);
+    banner.textContent = pts;
+    sb.textContent = pts;
+    banner.className = 'team-score-pts' + (pts>opp?' leading':'');
+    sb.className = 'sb-pts' + (pts>opp?' leading':'');
+    lead.textContent = pts>opp ? '★ MÈNE' : '';
+  });
+
+  const ldr = document.getElementById('sb-leader');
+  if(tA>tB) ldr.textContent = '🏆 '+teamNames.a+' mène';
+  else if(tB>tA) ldr.textContent = '🏆 '+teamNames.b+' mène';
+  else ldr.textContent = '⛳ Que le meilleur gagne';
+
+  ['r1','r2','r3','r4'].forEach((rk,i) => {
+    const s = totals[i];
+    document.getElementById(`rt-${rk}-a`).textContent = s.a;
+    document.getElementById(`rt-${rk}-b`).textContent = s.b;
+  });
+  document.getElementById('rt-total-a').textContent = tA;
+  document.getElementById('rt-total-b').textContent = tB;
+}
+
+function buildRound(rk) {
+  const cfg = ROUNDS[rk];
+  const container = document.getElementById('tab-'+rk);
+
+  // Round header
+  const rh = document.createElement('div');
+  rh.className = 'round-header';
+  rh.innerHTML = `
+    <div>
+      <div class="round-title">${cfg.title}</div>
+      <div class="round-format">${cfg.format}</div>
+    </div>
+    <div>
+      <div class="round-score-display">
+        <span class="round-score-a" id="${rk}-ra">0</span>
+        <span class="round-score-sep">—</span>
+        <span class="round-score-b" id="${rk}-rb">0</span>
+      </div>
+      <div class="round-score-label">trous gagnés</div>
+    </div>`;
+  container.appendChild(rh);
+
+  for (let mi=0; mi<cfg.count; mi++) {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+
+    const shortA = teamNames.a.substring(0,5);
+    const shortB = teamNames.b.substring(0,5);
+
+    const mh = document.createElement('div');
+    mh.className = 'match-header';
+    mh.innerHTML = `
+      <div>
+        <div class="match-label">${cfg.label} ${mi+1}</div>
+        <div class="match-names">
+          <input class="match-name-input match-name-a" placeholder="${teamNames.a}" onclick="event.stopPropagation()">
+          <span class="match-vs">vs</span>
+          <input class="match-name-input match-name-b" placeholder="${teamNames.b}" onclick="event.stopPropagation()">
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:0.25rem">
+        <div class="match-live">
+          <div class="match-live-scores">
+            <span class="match-live-a" id="lv-${rk}-${mi}-a">0</span>
+            <span class="match-live-sep">—</span>
+            <span class="match-live-b" id="lv-${rk}-${mi}-b">0</span>
+          </div>
+          <div class="match-status" id="lv-${rk}-${mi}-s">Pas commencé</div>
+        </div>
+        <span class="match-chevron" id="chev-${rk}-${mi}">▼</span>
+      </div>`;
+
+    const panel = document.createElement('div');
+    panel.className = 'holes-panel';
+    panel.id = `panel-${rk}-${mi}`;
+
+    for (let hi=0; hi<18; hi++) {
+      if (hi===0||hi===9) {
+        const lbl = document.createElement('div');
+        lbl.className = 'nine-label';
+        lbl.textContent = hi===0 ? 'Aller — Trous 1 à 9' : 'Retour — Trous 10 à 18';
+        panel.appendChild(lbl);
+      }
+
+      const row = document.createElement('div');
+      row.className = 'hole-row';
+
+      const num = document.createElement('div');
+      num.className = 'hole-num';
+      num.textContent = hi+1;
+      row.appendChild(num);
+
+      const btns = document.createElement('div');
+      btns.className = 'hole-btns';
+
+      const winners = ['a','tie','b'];
+      winners.forEach(w => {
+        const btn = document.createElement('button');
+        btn.className = `wbtn wbtn-${w}`;
+        btn.id = `b-${rk}-${mi}-${hi}-${w}`;
+        if (w==='a') btn.textContent = '+1 '+shortA;
+        else if (w==='b') btn.textContent = '+1 '+shortB;
+        else btn.textContent = '= Carry';
+
+        btn.addEventListener('click', () => {
+          const cur = holes[rk][mi][hi];
+          const next = cur===w ? null : w;
+          holes[rk][mi][hi] = next;
+          winners.forEach(x => {
+            const el = document.getElementById(`b-${rk}-${mi}-${hi}-${x}`);
+            if (el) el.classList.toggle('active', next===x);
+          });
+          refreshMatch(rk, mi);
+          refreshScoreboard();
+        });
+
+        btns.appendChild(btn);
+      });
+
+      row.appendChild(btns);
+
+      // Beer (R2 only)
+      if (cfg.beer) {
+        const bc = document.createElement('div');
+        bc.className = 'beer-cell';
+        ['a','b'].forEach(team => {
+          const td = document.createElement('div');
+          td.className = 'beer-team';
+          const dot = document.createElement('div');
+          dot.className = `beer-dot beer-dot-${team}`;
+          const minus = document.createElement('button');
+          minus.className = 'beer-btn';
+          minus.textContent = '−';
+          const val = document.createElement('span');
+          val.className = 'beer-val';
+          val.textContent = '0';
+          const plus = document.createElement('button');
+          plus.className = 'beer-btn';
+          plus.textContent = '+';
+          plus.addEventListener('click', () => {
+            if (beers[rk][mi][hi][team]<3) { beers[rk][mi][hi][team]++; val.textContent = beers[rk][mi][hi][team]; }
+          });
+          minus.addEventListener('click', () => {
+            if (beers[rk][mi][hi][team]>0) { beers[rk][mi][hi][team]--; val.textContent = beers[rk][mi][hi][team]; }
+          });
+          td.appendChild(dot); td.appendChild(minus); td.appendChild(val); td.appendChild(plus);
+          bc.appendChild(td);
+          if (team==='a') { const sep=document.createElement('span'); sep.className='beer-sep'; sep.textContent='|'; bc.appendChild(sep); }
+        });
+        row.appendChild(bc);
+      }
+
+      panel.appendChild(row);
+    }
+
+    mh.addEventListener('click', (e) => {
+      if (e.target.tagName==='INPUT') return;
+      panel.classList.toggle('open');
+      const chev = document.getElementById(`chev-${rk}-${mi}`);
+      if (chev) chev.textContent = panel.classList.contains('open') ? '▲' : '▼';
+    });
+
+    card.appendChild(mh);
+    card.appendChild(panel);
+    container.appendChild(card);
+  }
+}
+
+Object.keys(ROUNDS).forEach(rk => buildRound(rk));
+refreshScoreboard();
+</script>
+
+</body>
+</html>
