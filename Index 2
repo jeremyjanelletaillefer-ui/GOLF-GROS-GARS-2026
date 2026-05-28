@@ -1,0 +1,815 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Golf Gros Gars 2026</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700;900&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+  :root {
+    --green: #2d5a27;
+    --green-light: #4a8c3f;
+    --green-pale: #e8f0e6;
+    --gold: #b8942a;
+    --gold-light: #d4ac3a;
+    --gold-pale: #fdf6e3;
+    --brown: #5c3d1e;
+    --brown-light: #8b5e3c;
+    --navy: #1a2e4a;
+    --navy-light: #2d4a6e;
+    --cream: #fafaf5;
+    --white: #ffffff;
+    --border: #d4c9a8;
+    --shadow: rgba(44,62,30,0.12);
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body { font-family: 'Source Sans 3', sans-serif; background: var(--cream); color: var(--brown); min-height: 100vh; }
+
+  .header { background: var(--white); border-bottom: 3px solid var(--green); padding: 1.2rem 1rem 0; position: sticky; top: 0; z-index: 100; box-shadow: 0 2px 12px var(--shadow); }
+  .header-top { display: flex; align-items: center; justify-content: center; gap: 0.75rem; margin-bottom: 0.5rem; }
+  .title-main { font-family: 'Playfair Display', serif; font-size: 1.5rem; font-weight: 900; color: var(--green); letter-spacing: 0.02em; line-height: 1; text-align: center; }
+  .title-sub { font-size: 0.62rem; font-weight: 700; color: var(--gold); letter-spacing: 0.2em; text-transform: uppercase; margin-top: 0.15rem; text-align: center; }
+
+  .score-banner { display: flex; align-items: center; justify-content: space-between; background: var(--green); margin: 0.75rem -1rem 0; padding: 0.6rem 1.2rem; }
+  .team-score { text-align: center; }
+  .team-score-name { font-size: 0.55rem; font-weight: 700; letter-spacing: 0.12em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.1rem; }
+  .team-score-pts { font-family: 'Playfair Display', serif; font-size: 2.2rem; font-weight: 900; line-height: 1; color: rgba(255,255,255,0.85); }
+  .team-score-pts.leading { color: var(--gold-light); }
+  .team-score-sub { font-size: 0.5rem; color: rgba(255,255,255,0.4); text-transform: uppercase; letter-spacing: 0.08em; margin-top: 0.1rem; }
+  .score-divider { text-align: center; }
+  .score-vs { font-size: 0.7rem; color: rgba(255,255,255,0.4); font-weight: 700; }
+  .score-label { font-size: 0.5rem; color: rgba(255,255,255,0.3); letter-spacing: 0.1em; text-transform: uppercase; margin-top: 0.1rem; }
+  .leader-badge { font-size: 0.5rem; font-weight: 700; color: var(--gold-light); margin-top: 0.1rem; min-height: 0.75rem; }
+
+  .nav { display: flex; overflow-x: auto; background: var(--white); border-bottom: 2px solid var(--border); padding: 0 0.5rem; scrollbar-width: none; margin: 0 -1rem; }
+  .nav::-webkit-scrollbar { display: none; }
+  .nav-btn { flex-shrink: 0; padding: 0.6rem 0.8rem; font-family: 'Source Sans 3', sans-serif; font-size: 0.63rem; font-weight: 700; letter-spacing: 0.07em; text-transform: uppercase; background: none; border: none; cursor: pointer; color: #999; border-bottom: 3px solid transparent; margin-bottom: -2px; transition: all 0.15s; white-space: nowrap; }
+  .nav-btn.active { color: var(--green); border-bottom-color: var(--green); }
+
+  .content { padding: 1rem; max-width: 480px; margin: 0 auto; }
+  .section { display: none; }
+  .section.active { display: block; }
+
+  .round-header { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 0.75rem 1rem; margin-bottom: 1rem; display: flex; justify-content: space-between; align-items: center; box-shadow: 0 1px 4px var(--shadow); }
+  .round-title { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 700; color: var(--green); }
+  .round-format { font-size: 0.58rem; color: var(--brown-light); text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.15rem; }
+  .round-pts-display { text-align: right; }
+  .round-pts-row { display: flex; align-items: center; gap: 0.3rem; justify-content: flex-end; }
+  .round-pts-a { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--green); min-width: 1.8rem; text-align: center; }
+  .round-pts-b { font-family: 'Playfair Display', serif; font-size: 1.4rem; font-weight: 900; color: var(--navy); min-width: 1.8rem; text-align: center; }
+  .round-pts-sep { color: #ccc; font-size: 0.8rem; }
+  .round-pts-label { font-size: 0.5rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.07em; margin-top: 0.1rem; }
+
+  .match-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; margin-bottom: 0.75rem; overflow: hidden; box-shadow: 0 1px 4px var(--shadow); }
+  .match-header { display: flex; align-items: center; justify-content: space-between; padding: 0.7rem 0.9rem; cursor: pointer; user-select: none; background: var(--white); transition: background 0.1s; }
+  .match-header:hover { background: var(--green-pale); }
+  .match-label { font-size: 0.58rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.25rem; }
+  .match-names { display: flex; gap: 0.4rem; align-items: center; flex-wrap: wrap; }
+  .match-name-input { font-family: 'Source Sans 3', sans-serif; font-size: 0.75rem; font-weight: 700; background: none; border: none; border-bottom: 1.5px solid var(--border); outline: none; width: 5.5rem; padding: 0.05rem 0.1rem; cursor: text; }
+  .match-name-input:focus { border-bottom-color: var(--gold); }
+  .match-name-a { color: var(--green); }
+  .match-name-b { color: var(--navy); }
+  .match-vs { font-size: 0.6rem; color: #bbb; }
+  .match-right { display: flex; align-items: center; gap: 0.4rem; }
+  .match-point-badge { width: 1.8rem; height: 1.8rem; border-radius: 50%; display: flex; align-items: center; justify-content: center; font-size: 0.6rem; font-weight: 900; border: 2px solid var(--border); color: #bbb; background: var(--cream); transition: all 0.2s; flex-shrink: 0; }
+  .match-point-badge.win-a { background: var(--green); border-color: var(--green); color: white; }
+  .match-point-badge.win-b { background: var(--navy); border-color: var(--navy); color: white; }
+  .match-point-badge.tie { background: var(--gold); border-color: var(--gold); color: white; }
+  .match-live { display: flex; flex-direction: column; align-items: flex-end; gap: 0.1rem; }
+  .match-live-scores { display: flex; align-items: center; gap: 0.3rem; }
+  .match-live-a { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--green); min-width: 1.5rem; text-align: center; }
+  .match-live-b { font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 900; color: var(--navy); min-width: 1.5rem; text-align: center; }
+  .match-live-sep { color: #ccc; font-size: 0.7rem; }
+  .match-status { font-size: 0.52rem; font-weight: 700; letter-spacing: 0.05em; text-transform: uppercase; color: #aaa; text-align: right; }
+  .match-status.status-a { color: var(--green); }
+  .match-status.status-b { color: var(--navy); }
+  .match-status.status-carry { color: var(--gold); }
+  .match-status.status-done { color: var(--gold); }
+  .match-chevron { font-size: 0.6rem; color: #bbb; margin-left: 0.2rem; }
+
+  /* HOLES PANEL */
+  .holes-panel { display: none; background: #f7f5ef; border-top: 1px solid var(--border); padding: 0.6rem 0.75rem 0.75rem; }
+  .holes-panel.open { display: block; }
+  .nine-label { font-size: 0.58rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin: 0.5rem 0 0.35rem; padding-bottom: 0.2rem; border-bottom: 1px solid var(--border); }
+  .nine-label:first-child { margin-top: 0; }
+  .hole-row { display: flex; align-items: center; gap: 0.4rem; padding: 0.22rem 0; border-bottom: 1px solid rgba(0,0,0,0.04); }
+  .hole-row:last-child { border-bottom: none; }
+  .hole-num { font-size: 0.65rem; color: #bbb; font-weight: 700; font-family: monospace; min-width: 1.3rem; text-align: center; }
+  .hole-par { font-size: 0.6rem; color: var(--gold); font-weight: 700; min-width: 1.5rem; text-align: center; background: var(--gold-pale); border-radius: 3px; padding: 0.1rem 0.2rem; }
+  .hole-btns { display: flex; gap: 0.22rem; flex: 1; }
+  .wbtn { flex: 1; padding: 0.3rem 0.1rem; font-size: 0.65rem; font-weight: 700; border-radius: 5px; border: 2px solid transparent; cursor: pointer; transition: all 0.12s; font-family: 'Source Sans 3', sans-serif; text-align: center; line-height: 1.2; }
+  .wbtn-a { background: var(--green-pale); color: var(--green); border-color: rgba(45,90,39,0.25); }
+  .wbtn-a.active { background: var(--green); color: white; border-color: var(--green); }
+  .wbtn-tie { background: var(--gold-pale); color: var(--gold); border-color: rgba(184,148,42,0.25); }
+  .wbtn-tie.active { background: var(--gold); color: white; border-color: var(--gold); }
+  .wbtn-b { background: #eef0f6; color: var(--navy); border-color: rgba(26,46,74,0.2); }
+  .wbtn-b.active { background: var(--navy); color: white; border-color: var(--navy); }
+
+  /* STROKE SCORECARD */
+  .scorecard-panel { display: none; background: #f7f5ef; border-top: 1px solid var(--border); padding: 0.6rem 0.75rem 0.75rem; }
+  .scorecard-panel.open { display: block; }
+
+  .scorecard-table { width: 100%; border-collapse: collapse; font-size: 0.65rem; }
+  .scorecard-table th { background: var(--green); color: white; padding: 0.3rem 0.2rem; text-align: center; font-size: 0.58rem; font-weight: 700; letter-spacing: 0.05em; }
+  .scorecard-table th.th-hole { width: 1.8rem; }
+  .scorecard-table th.th-par { background: var(--gold); width: 1.8rem; }
+  .scorecard-table th.th-a { background: var(--green-light); }
+  .scorecard-table th.th-b { background: var(--navy-light); }
+
+  .scorecard-table td { padding: 0.2rem 0.1rem; text-align: center; border-bottom: 1px solid rgba(0,0,0,0.06); }
+  .scorecard-table tr.nine-subtotal td { background: rgba(0,0,0,0.04); font-weight: 700; }
+  .scorecard-table tr.total-row td { background: var(--green-pale); font-weight: 900; font-size: 0.7rem; }
+
+  .score-input { width: 2rem; font-size: 0.75rem; font-weight: 700; text-align: center; background: white; border: 1.5px solid var(--border); border-radius: 4px; padding: 0.15rem; outline: none; font-family: 'Source Sans 3', sans-serif; }
+  .score-input.input-a { color: var(--green); border-color: rgba(45,90,39,0.4); }
+  .score-input.input-a:focus { border-color: var(--green); }
+  .score-input.input-b { color: var(--navy); border-color: rgba(26,46,74,0.3); }
+  .score-input.input-b:focus { border-color: var(--navy); }
+
+  .score-cell { font-weight: 700; }
+  .score-cell.eagle { background: #ffd700; border-radius: 50%; width: 1.4rem; height: 1.4rem; display: inline-flex; align-items: center; justify-content: center; }
+  .score-cell.birdie { background: var(--green-pale); color: var(--green); border-radius: 50%; width: 1.4rem; height: 1.4rem; display: inline-flex; align-items: center; justify-content: center; }
+  .score-cell.bogey { color: var(--brown); }
+  .score-cell.double { color: #c0392b; }
+
+  .total-display { font-family: 'Playfair Display', serif; font-size: 1rem; font-weight: 900; }
+  .total-display.a { color: var(--green); }
+  .total-display.b { color: var(--navy); }
+
+  /* BEER SECTION */
+  .beer-section { background: var(--gold-pale); border-top: 1px solid var(--border); padding: 0.6rem 0.75rem; }
+  .beer-section-title { font-size: 0.58rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.1em; margin-bottom: 0.5rem; }
+  .beer-nine { margin-bottom: 0.5rem; }
+  .beer-nine-label { font-size: 0.55rem; color: var(--brown-light); font-weight: 600; margin-bottom: 0.35rem; text-transform: uppercase; letter-spacing: 0.06em; }
+  .beer-team-row { display: flex; align-items: center; gap: 0.5rem; margin-bottom: 0.3rem; }
+  .beer-team-name { font-size: 0.62rem; font-weight: 700; min-width: 3.5rem; }
+  .beer-team-name.name-a { color: var(--green); }
+  .beer-team-name.name-b { color: var(--navy); }
+  .beer-checks { display: flex; gap: 0.4rem; }
+  .beer-check-btn { width: 1.6rem; height: 1.6rem; border-radius: 4px; border: 2px solid var(--gold); background: white; cursor: pointer; display: flex; align-items: center; justify-content: center; font-size: 0.75rem; transition: all 0.15s; position: relative; }
+  .beer-check-btn.checked { background: var(--gold); border-color: var(--gold); }
+  .beer-check-btn.checked::after { content: '🍺'; }
+  .beer-count { font-size: 0.6rem; color: var(--brown-light); margin-left: 0.25rem; align-self: center; font-weight: 700; }
+
+  /* SCOREBOARD */
+  .scoreboard-hero { background: var(--green); border-radius: 12px; padding: 1.5rem 1rem; text-align: center; margin-bottom: 1.25rem; box-shadow: 0 4px 16px var(--shadow); }
+  .scoreboard-label { font-size: 0.55rem; color: rgba(255,255,255,0.5); letter-spacing: 0.2em; text-transform: uppercase; margin-bottom: 0.75rem; }
+  .scoreboard-scores { display: flex; justify-content: center; align-items: center; gap: 1.5rem; }
+  .sb-team { text-align: center; }
+  .sb-team-name { font-size: 0.65rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(255,255,255,0.65); margin-bottom: 0.3rem; }
+  .sb-pts { font-family: 'Playfair Display', serif; font-size: 3.5rem; font-weight: 900; line-height: 1; color: white; }
+  .sb-pts.leading { color: var(--gold-light); }
+  .sb-pts-sub { font-size: 0.55rem; color: rgba(255,255,255,0.4); margin-top: 0.2rem; text-transform: uppercase; letter-spacing: 0.08em; }
+  .sb-sep { color: rgba(255,255,255,0.2); font-size: 2rem; font-weight: 100; }
+  .sb-leader { margin-top: 0.75rem; font-size: 0.6rem; font-weight: 700; letter-spacing: 0.15em; text-transform: uppercase; color: var(--gold-light); }
+
+  .rounds-table { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; box-shadow: 0 1px 4px var(--shadow); }
+  .rounds-table-header { display: grid; grid-template-columns: 1fr 2.5rem 1rem 2.5rem; padding: 0.5rem 0.9rem; background: var(--green-pale); border-bottom: 1px solid var(--border); gap: 0.3rem; align-items: center; }
+  .rt-col { font-size: 0.55rem; font-weight: 700; color: var(--green); text-transform: uppercase; letter-spacing: 0.08em; text-align: center; }
+  .rt-col:first-child { text-align: left; }
+  .rounds-table-row { display: grid; grid-template-columns: 1fr 2.5rem 1rem 2.5rem; padding: 0.6rem 0.9rem; border-bottom: 1px solid rgba(0,0,0,0.05); gap: 0.3rem; align-items: center; }
+  .rounds-table-row:last-child { border-bottom: none; }
+  .rounds-table-row.total-row { background: var(--green-pale); }
+  .rt-name { font-size: 0.72rem; font-weight: 700; color: var(--brown); }
+  .rt-format { font-size: 0.57rem; color: #aaa; margin-top: 0.05rem; }
+  .rt-score-a { font-size: 1rem; font-weight: 900; color: var(--green); font-family: 'Playfair Display', serif; text-align: center; }
+  .rt-score-b { font-size: 1rem; font-weight: 900; color: var(--navy); font-family: 'Playfair Display', serif; text-align: center; }
+  .rt-sep { color: #ccc; font-size: 0.7rem; text-align: center; }
+
+  .setup-section { background: var(--white); border: 1px solid var(--border); border-radius: 10px; padding: 1rem; margin-bottom: 1rem; box-shadow: 0 1px 4px var(--shadow); }
+  .setup-title { font-size: 0.6rem; font-weight: 700; color: var(--gold); text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 0.75rem; }
+  .setup-field { margin-bottom: 0.6rem; }
+  .setup-label { font-size: 0.6rem; color: #aaa; text-transform: uppercase; letter-spacing: 0.08em; margin-bottom: 0.2rem; display: block; }
+  .setup-input { width: 100%; padding: 0.45rem 0.6rem; font-family: 'Source Sans 3', sans-serif; font-size: 0.82rem; font-weight: 600; background: var(--cream); border: 1.5px solid var(--border); border-radius: 6px; outline: none; color: var(--brown); }
+  .setup-input:focus { border-color: var(--green); }
+  .rules-card { background: var(--white); border: 1px solid var(--border); border-radius: 10px; overflow: hidden; }
+  .rules-round { padding: 0.75rem 1rem; border-bottom: 1px solid var(--border); }
+  .rules-round:last-child { border-bottom: none; }
+  .rules-round-name { font-family: 'Playfair Display', serif; font-size: 0.9rem; font-weight: 700; color: var(--green); margin-bottom: 0.2rem; }
+  .rules-round-format { font-size: 0.62rem; color: var(--brown-light); line-height: 1.5; }
+
+  .footer { text-align: center; padding: 1.5rem 1rem; font-size: 0.6rem; color: #ccc; letter-spacing: 0.08em; }
+</style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-top">
+    <span>⛳</span>
+    <div>
+      <div class="title-main">Golf Gros Gars</div>
+      <div class="title-sub">Ryder Cup Style · 2026</div>
+    </div>
+    <span>🏌️</span>
+  </div>
+  <div class="score-banner">
+    <div class="team-score">
+      <div class="team-score-name" id="banner-name-a">Team Duff</div>
+      <div class="team-score-pts" id="banner-pts-a">0</div>
+      <div class="team-score-sub">pts</div>
+      <div class="leader-badge" id="banner-lead-a"></div>
+    </div>
+    <div class="score-divider">
+      <div class="score-vs">VS</div>
+      <div class="score-label">matchs gagnés</div>
+    </div>
+    <div class="team-score">
+      <div class="team-score-name" id="banner-name-b">Team Jay</div>
+      <div class="team-score-pts" id="banner-pts-b">0</div>
+      <div class="team-score-sub">pts</div>
+      <div class="leader-badge" id="banner-lead-b"></div>
+    </div>
+  </div>
+  <nav class="nav">
+    <button class="nav-btn active" onclick="showTab('board',this)">🏆 Tableau</button>
+    <button class="nav-btn" onclick="showTab('r1',this)">V-AM Match</button>
+    <button class="nav-btn" onclick="showTab('r2',this)">V-PM Beer</button>
+    <button class="nav-btn" onclick="showTab('r3',this)">Sam 1v1</button>
+    <button class="nav-btn" onclick="showTab('r4',this)">Dim Drive</button>
+    <button class="nav-btn" onclick="showTab('setup',this)">⚙️</button>
+  </nav>
+</div>
+
+<div class="content">
+
+  <div class="section active" id="tab-board">
+    <div class="scoreboard-hero">
+      <div class="scoreboard-label">Points de match · Golf Gros Gars 2026</div>
+      <div class="scoreboard-scores">
+        <div class="sb-team">
+          <div class="sb-team-name" id="sb-name-a">Team Duff</div>
+          <div class="sb-pts" id="sb-pts-a">0</div>
+          <div class="sb-pts-sub">points</div>
+        </div>
+        <div class="sb-sep">—</div>
+        <div class="sb-team">
+          <div class="sb-team-name" id="sb-name-b">Team Jay</div>
+          <div class="sb-pts" id="sb-pts-b">0</div>
+          <div class="sb-pts-sub">points</div>
+        </div>
+      </div>
+      <div class="sb-leader" id="sb-leader">⛳ Que le meilleur gagne</div>
+    </div>
+    <div class="rounds-table">
+      <div class="rounds-table-header">
+        <div class="rt-col" style="text-align:left">Ronde</div>
+        <div class="rt-col" id="rt-head-a">A</div>
+        <div class="rt-col">—</div>
+        <div class="rt-col" id="rt-head-b">B</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Vendredi AM</div><div class="rt-format">2v2 Match Play · Farnham</div></div>
+        <div class="rt-score-a" id="rt-r1-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r1-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Vendredi PM</div><div class="rt-format">2v2 Vegas Beer · Cowansville</div></div>
+        <div class="rt-score-a" id="rt-r2-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r2-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Samedi</div><div class="rt-format">1v1 Stroke Play · Owls Head</div></div>
+        <div class="rt-score-a" id="rt-r3-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r3-b">0</div>
+      </div>
+      <div class="rounds-table-row">
+        <div><div class="rt-name">Dimanche</div><div class="rt-format">Drive Switch · Owls Head</div></div>
+        <div class="rt-score-a" id="rt-r4-a">0</div><div class="rt-sep">—</div><div class="rt-score-b" id="rt-r4-b">0</div>
+      </div>
+      <div class="rounds-table-row total-row">
+        <div><div class="rt-name" style="color:var(--green)">TOTAL</div><div class="rt-format">Max 12 pts · weekend</div></div>
+        <div class="rt-score-a" id="rt-total-a" style="font-size:1.15rem">0</div>
+        <div class="rt-sep">—</div>
+        <div class="rt-score-b" id="rt-total-b" style="font-size:1.15rem">0</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section" id="tab-r1"></div>
+  <div class="section" id="tab-r2"></div>
+  <div class="section" id="tab-r3"></div>
+  <div class="section" id="tab-r4"></div>
+
+  <div class="section" id="tab-setup">
+    <div class="setup-section">
+      <div class="setup-title">⛳ Équipe A</div>
+      <div class="setup-field">
+        <label class="setup-label">Nom de l'équipe</label>
+        <input class="setup-input" id="setup-name-a" value="Team Duff" oninput="updateTeamName('a',this.value)">
+      </div>
+      <div class="setup-field">
+        <label class="setup-label">Capitaine</label>
+        <input class="setup-input" placeholder="Capitaine A">
+      </div>
+    </div>
+    <div class="setup-section">
+      <div class="setup-title" style="color:var(--navy)">🏌️ Équipe B</div>
+      <div class="setup-field">
+        <label class="setup-label">Nom de l'équipe</label>
+        <input class="setup-input" id="setup-name-b" value="Team Jay" oninput="updateTeamName('b',this.value)">
+      </div>
+      <div class="setup-field">
+        <label class="setup-label">Capitaine</label>
+        <input class="setup-input" placeholder="Capitaine B">
+      </div>
+    </div>
+    <div class="setup-section">
+      <div class="setup-title">📋 Règles</div>
+      <div class="rules-card">
+        <div class="rules-round">
+          <div class="rules-round-name">Vendredi AM — 2v2 Match Play</div>
+          <div class="rules-round-format">Farnham · Best ball · Carry over sur égalité · Match gagné = 1 pt</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Vendredi PM — Vegas Beer Ball</div>
+          <div class="rules-round-format">Cowansville · Le duo chugge ensemble avant le départ · -1 coup ce trou · Max 3 chugs par 9 · Safety Driver = 1 mulligan par 9 · Match gagné = 1 pt</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Samedi — 1v1 Stroke Play</div>
+          <div class="rules-round-format">Owls Head · Score trou par trou · Total le moins élevé gagne · Match gagné = 1 pt</div>
+        </div>
+        <div class="rules-round">
+          <div class="rules-round-name">Dimanche — Drive Switch Shamble</div>
+          <div class="rules-round-format">Owls Head · Les 2 drivrent · Échangent leurs balles · Meilleur score du duo compte · Match gagné = 1 pt</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="footer">⛳ Golf Gros Gars 2026 · Ryder Cup Style · 1 pt par match</div>
+
+<script>
+// Owls Head pars
+const OWLS_HEAD_PARS = [4,4,3,5,4,4,4,3,5, 3,4,5,4,5,4,3,4,4];
+
+const ROUNDS = {
+  r1: { title:'Vendredi AM — 2v2 Match Play', format:'Farnham · Best ball · Carry over', count:3, beer:false, label:'Duo', stroke:false },
+  r2: { title:'Vendredi PM — Vegas Beer Ball', format:'Cowansville · Chugs actifs · Carry over', count:3, beer:true, label:'Duo', stroke:false },
+  r3: { title:'Samedi — 1v1 Stroke Play', format:'Owls Head · Score trou par trou', count:6, beer:false, label:'Match', stroke:true },
+  r4: { title:'Dimanche — Drive Switch Shamble', format:'Owls Head · Best ball · Carry over', count:3, beer:false, label:'Duo', stroke:false },
+};
+
+const teamNames = { a:'Team Duff', b:'Team Jay' };
+const holes = {};
+const beers = {};
+// strokeHoles[rk][mi] = { a:[null x18], b:[null x18] }
+const strokeHoles = {};
+
+Object.keys(ROUNDS).forEach(rk => {
+  const n = ROUNDS[rk].count;
+  holes[rk] = Array.from({length:n}, () => new Array(18).fill(null));
+  beers[rk] = Array.from({length:n}, () => ({
+    nine1: { a:[false,false,false], b:[false,false,false] },
+    nine2: { a:[false,false,false], b:[false,false,false] }
+  }));
+  strokeHoles[rk] = Array.from({length:n}, () => ({ a: new Array(18).fill(null), b: new Array(18).fill(null) }));
+});
+
+function showTab(id, btn) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('active'));
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  document.getElementById('tab-'+id).classList.add('active');
+  btn.classList.add('active');
+}
+
+function updateTeamName(team, val) {
+  teamNames[team] = val || (team==='a' ? 'Team Duff' : 'Team Jay');
+  const short = teamNames[team].substring(0,5);
+  document.getElementById('banner-name-'+team).textContent = teamNames[team];
+  document.getElementById('sb-name-'+team).textContent = teamNames[team];
+  document.getElementById('rt-head-'+team).textContent = teamNames[team];
+  document.querySelectorAll('.match-name-'+team).forEach(el => el.placeholder = teamNames[team]);
+  document.querySelectorAll('.wbtn-'+team).forEach(el => el.textContent = '+1 '+short);
+  document.querySelectorAll('.beer-team-name.name-'+team).forEach(el => el.textContent = teamNames[team]);
+  refreshScoreboard();
+}
+
+function getStrokeTotal(rk, mi, team) {
+  return strokeHoles[rk][mi][team].reduce((sum, v) => sum + (v || 0), 0);
+}
+
+function getMatchWinner(rk, mi) {
+  const cfg = ROUNDS[rk];
+  if (cfg.stroke) {
+    const allA = strokeHoles[rk][mi].a.every(v => v !== null && v > 0);
+    const allB = strokeHoles[rk][mi].b.every(v => v !== null && v > 0);
+    if (!allA || !allB) return null;
+    const sa = getStrokeTotal(rk, mi, 'a');
+    const sb = getStrokeTotal(rk, mi, 'b');
+    if (sa < sb) return 'a';
+    if (sb < sa) return 'b';
+    return 'tie';
+  } else {
+    const played = holes[rk][mi].filter(h => h !== null).length;
+    if (played < 18) return null;
+    let a = 0, b = 0;
+    holes[rk][mi].forEach(h => { if(h==='a') a++; else if(h==='b') b++; });
+    if (a > b) return 'a';
+    if (b > a) return 'b';
+    return 'tie';
+  }
+}
+
+function calcRoundPoints(rk) {
+  let a = 0, b = 0;
+  for (let mi = 0; mi < ROUNDS[rk].count; mi++) {
+    const w = getMatchWinner(rk, mi);
+    if (w === 'a') a += 1;
+    else if (w === 'b') b += 1;
+    else if (w === 'tie') { a += 0.5; b += 0.5; }
+  }
+  return { a, b };
+}
+
+function calcMatchHoles(rk, mi) {
+  let a=0, b=0;
+  holes[rk][mi].forEach(h => { if(h==='a') a++; else if(h==='b') b++; });
+  return {a,b};
+}
+
+function getMatchStatus(rk, mi) {
+  const cfg = ROUNDS[rk];
+  const w = getMatchWinner(rk, mi);
+  if (cfg.stroke) {
+    const sa = getStrokeTotal(rk, mi, 'a');
+    const sb = getStrokeTotal(rk, mi, 'b');
+    const filledA = strokeHoles[rk][mi].a.filter(v => v !== null && v > 0).length;
+    const filledB = strokeHoles[rk][mi].b.filter(v => v !== null && v > 0).length;
+    if (filledA === 0 && filledB === 0) return {text:'Scorecard vide', cls:''};
+    if (w === 'a') return {text: teamNames.a+' gagne ✓ ('+sa+' vs '+sb+')', cls:'status-done'};
+    if (w === 'b') return {text: teamNames.b+' gagne ✓ ('+sb+' vs '+sa+')', cls:'status-done'};
+    if (w === 'tie') return {text:'Égalité '+sa+' — '+sb+' · ½ pt', cls:'status-carry'};
+    if (sa > 0 && sb > 0) {
+      const diff = Math.abs(sa-sb);
+      if (sa < sb) return {text:`${teamNames.a} mène +${diff} (${filledA}/18)`, cls:'status-a'};
+      if (sb < sa) return {text:`${teamNames.b} mène +${diff} (${filledB}/18)`, cls:'status-b'};
+      return {text:`Égalité en cours (${filledA}/18)`, cls:'status-carry'};
+    }
+    return {text:`En cours (${Math.max(filledA,filledB)}/18)`, cls:''};
+  }
+  const {a,b} = calcMatchHoles(rk,mi);
+  const played = holes[rk][mi].filter(h=>h!==null).length;
+  if (!played) return {text:'Pas commencé', cls:''};
+  if (w === 'a') return {text: teamNames.a+' gagne ✓', cls:'status-done'};
+  if (w === 'b') return {text: teamNames.b+' gagne ✓', cls:'status-done'};
+  if (a === b) return {text:`Égalité · ${a}—${b}`, cls:'status-carry'};
+  const diff = Math.abs(a-b);
+  if (a>b) return {text:`${teamNames.a} +${diff} (${played}/18)`, cls:'status-a'};
+  return {text:`${teamNames.b} +${diff} (${played}/18)`, cls:'status-b'};
+}
+
+function updateMatchBadge(rk, mi) {
+  const badge = document.getElementById(`badge-${rk}-${mi}`);
+  if (!badge) return;
+  const w = getMatchWinner(rk, mi);
+  badge.className = 'match-point-badge';
+  if (w === 'a') { badge.classList.add('win-a'); badge.textContent = '1pt'; }
+  else if (w === 'b') { badge.classList.add('win-b'); badge.textContent = '1pt'; }
+  else if (w === 'tie') { badge.classList.add('tie'); badge.textContent = '½'; }
+  else { badge.textContent = '?'; }
+}
+
+function refreshMatch(rk, mi) {
+  const cfg = ROUNDS[rk];
+  const st = getMatchStatus(rk, mi);
+
+  if (cfg.stroke) {
+    const sa = getStrokeTotal(rk, mi, 'a');
+    const sb = getStrokeTotal(rk, mi, 'b');
+    const la = document.getElementById(`lv-${rk}-${mi}-a`);
+    const lb = document.getElementById(`lv-${rk}-${mi}-b`);
+    if(la) la.textContent = sa || '—';
+    if(lb) lb.textContent = sb || '—';
+    // Update nine totals
+    ['aller','retour'].forEach((nine, ni) => {
+      const start = ni * 9;
+      ['a','b'].forEach(t => {
+        const tot = strokeHoles[rk][mi][t].slice(start, start+9).reduce((s,v) => s+(v||0), 0);
+        const el = document.getElementById(`nine-total-${rk}-${mi}-${nine}-${t}`);
+        if(el) el.textContent = tot || '';
+      });
+    });
+    const totA = document.getElementById(`grand-total-${rk}-${mi}-a`);
+    const totB = document.getElementById(`grand-total-${rk}-${mi}-b`);
+    if(totA) totA.textContent = sa || '';
+    if(totB) totB.textContent = sb || '';
+  } else {
+    const {a,b} = calcMatchHoles(rk,mi);
+    const la = document.getElementById(`lv-${rk}-${mi}-a`);
+    const lb = document.getElementById(`lv-${rk}-${mi}-b`);
+    if(la) la.textContent = a;
+    if(lb) lb.textContent = b;
+  }
+
+  const ls = document.getElementById(`lv-${rk}-${mi}-s`);
+  if(ls) { ls.textContent = st.text; ls.className = 'match-status '+st.cls; }
+  updateMatchBadge(rk, mi);
+
+  const s = calcRoundPoints(rk);
+  const ra = document.getElementById(`${rk}-ra`);
+  const rb = document.getElementById(`${rk}-rb`);
+  if(ra) ra.textContent = s.a % 1 === 0 ? s.a : s.a.toFixed(1);
+  if(rb) rb.textContent = s.b % 1 === 0 ? s.b : s.b.toFixed(1);
+}
+
+function refreshScoreboard() {
+  let tA = 0, tB = 0;
+  Object.keys(ROUNDS).forEach(rk => {
+    const s = calcRoundPoints(rk);
+    tA += s.a; tB += s.b;
+    const ra = document.getElementById(`rt-${rk}-a`);
+    const rb = document.getElementById(`rt-${rk}-b`);
+    if(ra) ra.textContent = s.a % 1 === 0 ? s.a : s.a.toFixed(1);
+    if(rb) rb.textContent = s.b % 1 === 0 ? s.b : s.b.toFixed(1);
+  });
+
+  ['a','b'].forEach(t => {
+    const pts = t==='a'?tA:tB;
+    const opp = t==='a'?tB:tA;
+    const formatted = pts % 1 === 0 ? pts : pts.toFixed(1);
+    document.getElementById(`banner-pts-${t}`).textContent = formatted;
+    document.getElementById(`sb-pts-${t}`).textContent = formatted;
+    document.getElementById(`banner-pts-${t}`).className = 'team-score-pts' + (pts>opp?' leading':'');
+    document.getElementById(`sb-pts-${t}`).className = 'sb-pts' + (pts>opp?' leading':'');
+    document.getElementById(`banner-lead-${t}`).textContent = pts>opp ? '★ MÈNE' : '';
+  });
+
+  const ldr = document.getElementById('sb-leader');
+  if(tA>tB) ldr.textContent = '🏆 '+teamNames.a+' mène';
+  else if(tB>tA) ldr.textContent = '🏆 '+teamNames.b+' mène';
+  else ldr.textContent = '⛳ Que le meilleur gagne';
+
+  const fA = tA % 1 === 0 ? tA : tA.toFixed(1);
+  const fB = tB % 1 === 0 ? tB : tB.toFixed(1);
+  document.getElementById('rt-total-a').textContent = fA;
+  document.getElementById('rt-total-b').textContent = fB;
+}
+
+function buildScorecard(rk, mi) {
+  const panel = document.createElement('div');
+  panel.className = 'scorecard-panel';
+
+  const table = document.createElement('table');
+  table.className = 'scorecard-table';
+
+  // Header
+  const thead = document.createElement('thead');
+  thead.innerHTML = `<tr>
+    <th class="th-hole">T.</th>
+    <th class="th-par">Par</th>
+    <th class="th-a">${teamNames.a.substring(0,9)}</th>
+    <th class="th-b">${teamNames.b.substring(0,9)}</th>
+  </tr>`;
+  table.appendChild(thead);
+
+  const tbody = document.createElement('tbody');
+
+  for (let hi = 0; hi < 18; hi++) {
+    const par = OWLS_HEAD_PARS[hi];
+    const tr = document.createElement('tr');
+
+    const tdNum = document.createElement('td');
+    tdNum.style.fontWeight = '700';
+    tdNum.style.color = '#aaa';
+    tdNum.style.fontSize = '0.6rem';
+    tdNum.textContent = hi+1;
+
+    const tdPar = document.createElement('td');
+    tdPar.style.fontWeight = '700';
+    tdPar.style.color = 'var(--gold)';
+    tdPar.textContent = par;
+
+    const tdA = document.createElement('td');
+    const inputA = document.createElement('input');
+    inputA.type = 'number';
+    inputA.min = '1'; inputA.max = '12';
+    inputA.className = 'score-input input-a';
+    inputA.id = `sc-${rk}-${mi}-${hi}-a`;
+    inputA.addEventListener('input', () => {
+      const v = parseInt(inputA.value);
+      strokeHoles[rk][mi].a[hi] = (v > 0) ? v : null;
+      refreshMatch(rk, mi);
+      refreshScoreboard();
+    });
+    tdA.appendChild(inputA);
+
+    const tdB = document.createElement('td');
+    const inputB = document.createElement('input');
+    inputB.type = 'number';
+    inputB.min = '1'; inputB.max = '12';
+    inputB.className = 'score-input input-b';
+    inputB.id = `sc-${rk}-${mi}-${hi}-b`;
+    inputB.addEventListener('input', () => {
+      const v = parseInt(inputB.value);
+      strokeHoles[rk][mi].b[hi] = (v > 0) ? v : null;
+      refreshMatch(rk, mi);
+      refreshScoreboard();
+    });
+    tdB.appendChild(inputB);
+
+    tr.appendChild(tdNum);
+    tr.appendChild(tdPar);
+    tr.appendChild(tdA);
+    tr.appendChild(tdB);
+    tbody.appendChild(tr);
+
+    // Subtotal after hole 9
+    if (hi === 8) {
+      const subTr = document.createElement('tr');
+      subTr.className = 'nine-subtotal';
+      const parNine1 = OWLS_HEAD_PARS.slice(0,9).reduce((s,v)=>s+v,0);
+      subTr.innerHTML = `
+        <td style="font-size:0.6rem;color:var(--gold)">A9</td>
+        <td style="color:var(--gold);font-weight:900">${parNine1}</td>
+        <td><span id="nine-total-${rk}-${mi}-aller-a" class="total-display a"></span></td>
+        <td><span id="nine-total-${rk}-${mi}-aller-b" class="total-display b"></span></td>`;
+      tbody.appendChild(subTr);
+    }
+  }
+
+  // Retour subtotal + grand total
+  const subTr2 = document.createElement('tr');
+  subTr2.className = 'nine-subtotal';
+  const parNine2 = OWLS_HEAD_PARS.slice(9).reduce((s,v)=>s+v,0);
+  subTr2.innerHTML = `
+    <td style="font-size:0.6rem;color:var(--gold)">R9</td>
+    <td style="color:var(--gold);font-weight:900">${parNine2}</td>
+    <td><span id="nine-total-${rk}-${mi}-retour-a" class="total-display a"></span></td>
+    <td><span id="nine-total-${rk}-${mi}-retour-b" class="total-display b"></span></td>`;
+  tbody.appendChild(subTr2);
+
+  const totalTr = document.createElement('tr');
+  totalTr.className = 'total-row';
+  totalTr.innerHTML = `
+    <td style="color:var(--green);font-weight:900;font-size:0.65rem">TOT</td>
+    <td style="color:var(--green);font-weight:900">72</td>
+    <td><span id="grand-total-${rk}-${mi}-a" class="total-display a"></span></td>
+    <td><span id="grand-total-${rk}-${mi}-b" class="total-display b"></span></td>`;
+  tbody.appendChild(totalTr);
+
+  table.appendChild(tbody);
+  panel.appendChild(table);
+  return panel;
+}
+
+function buildBeerSection(rk, mi) {
+  const section = document.createElement('div');
+  section.className = 'beer-section';
+  section.innerHTML = `<div class="beer-section-title">🍺 Chugs — Max 3 par 9 trous</div>`;
+  ['nine1','nine2'].forEach((nine, nineIdx) => {
+    const nineDiv = document.createElement('div');
+    nineDiv.className = 'beer-nine';
+    nineDiv.innerHTML = `<div class="beer-nine-label">${nineIdx===0?'Aller (1-9)':'Retour (10-18)'}</div>`;
+    ['a','b'].forEach(team => {
+      const row = document.createElement('div');
+      row.className = 'beer-team-row';
+      const nameEl = document.createElement('div');
+      nameEl.className = `beer-team-name name-${team}`;
+      nameEl.textContent = teamNames[team];
+      const checksDiv = document.createElement('div');
+      checksDiv.className = 'beer-checks';
+      for (let i=0; i<3; i++) {
+        const btn = document.createElement('button');
+        btn.className = 'beer-check-btn';
+        btn.addEventListener('click', () => {
+          const cur = beers[rk][mi][nine][team][i];
+          const count = beers[rk][mi][nine][team].filter(Boolean).length;
+          if (!cur && count >= 3) return;
+          beers[rk][mi][nine][team][i] = !cur;
+          btn.classList.toggle('checked', beers[rk][mi][nine][team][i]);
+          const countEl = document.getElementById(`beer-count-${rk}-${mi}-${nine}-${team}`);
+          if(countEl) {
+            const nc = beers[rk][mi][nine][team].filter(Boolean).length;
+            countEl.textContent = nc > 0 ? `${nc}/3` : '';
+          }
+        });
+        checksDiv.appendChild(btn);
+      }
+      const countSpan = document.createElement('span');
+      countSpan.className = 'beer-count';
+      countSpan.id = `beer-count-${rk}-${mi}-${nine}-${team}`;
+      row.appendChild(nameEl); row.appendChild(checksDiv); row.appendChild(countSpan);
+      nineDiv.appendChild(row);
+    });
+    section.appendChild(nineDiv);
+  });
+  return section;
+}
+
+function buildRound(rk) {
+  const cfg = ROUNDS[rk];
+  const container = document.getElementById('tab-'+rk);
+
+  const rh = document.createElement('div');
+  rh.className = 'round-header';
+  rh.innerHTML = `
+    <div>
+      <div class="round-title">${cfg.title}</div>
+      <div class="round-format">${cfg.format}</div>
+    </div>
+    <div class="round-pts-display">
+      <div class="round-pts-row">
+        <span class="round-pts-a" id="${rk}-ra">0</span>
+        <span class="round-pts-sep">—</span>
+        <span class="round-pts-b" id="${rk}-rb">0</span>
+      </div>
+      <div class="round-pts-label">pts de match</div>
+    </div>`;
+  container.appendChild(rh);
+
+  for (let mi=0; mi<cfg.count; mi++) {
+    const card = document.createElement('div');
+    card.className = 'match-card';
+    const shortA = teamNames.a.substring(0,5);
+    const shortB = teamNames.b.substring(0,5);
+
+    const mh = document.createElement('div');
+    mh.className = 'match-header';
+    mh.innerHTML = `
+      <div>
+        <div class="match-label">${cfg.label} ${mi+1}</div>
+        <div class="match-names">
+          <input class="match-name-input match-name-a" placeholder="${teamNames.a}" onclick="event.stopPropagation()">
+          <span class="match-vs">vs</span>
+          <input class="match-name-input match-name-b" placeholder="${teamNames.b}" onclick="event.stopPropagation()">
+        </div>
+      </div>
+      <div class="match-right">
+        <div class="match-live">
+          <div class="match-live-scores">
+            <span class="match-live-a" id="lv-${rk}-${mi}-a">${cfg.stroke ? '—' : '0'}</span>
+            <span class="match-live-sep">—</span>
+            <span class="match-live-b" id="lv-${rk}-${mi}-b">${cfg.stroke ? '—' : '0'}</span>
+          </div>
+          <div class="match-status" id="lv-${rk}-${mi}-s">${cfg.stroke ? 'Scorecard vide' : 'Pas commencé'}</div>
+        </div>
+        <div class="match-point-badge" id="badge-${rk}-${mi}">?</div>
+        <span class="match-chevron" id="chev-${rk}-${mi}">▼</span>
+      </div>`;
+
+    let panel;
+    if (cfg.stroke) {
+      panel = buildScorecard(rk, mi);
+    } else {
+      panel = document.createElement('div');
+      panel.className = 'holes-panel';
+      for (let hi=0; hi<18; hi++) {
+        if (hi===0||hi===9) {
+          const lbl = document.createElement('div');
+          lbl.className = 'nine-label';
+          lbl.textContent = hi===0 ? 'Aller — Trous 1 à 9' : 'Retour — Trous 10 à 18';
+          panel.appendChild(lbl);
+        }
+        const row = document.createElement('div');
+        row.className = 'hole-row';
+        const num = document.createElement('div');
+        num.className = 'hole-num';
+        num.textContent = hi+1;
+        row.appendChild(num);
+        const btns = document.createElement('div');
+        btns.className = 'hole-btns';
+        ['a','tie','b'].forEach(w => {
+          const btn = document.createElement('button');
+          btn.className = `wbtn wbtn-${w}`;
+          btn.id = `b-${rk}-${mi}-${hi}-${w}`;
+          if (w==='a') btn.textContent = '+1 '+shortA;
+          else if (w==='b') btn.textContent = '+1 '+shortB;
+          else btn.textContent = '= Carry';
+          btn.addEventListener('click', () => {
+            const cur = holes[rk][mi][hi];
+            const next = cur===w ? null : w;
+            holes[rk][mi][hi] = next;
+            ['a','tie','b'].forEach(x => {
+              const el = document.getElementById(`b-${rk}-${mi}-${hi}-${x}`);
+              if(el) el.classList.toggle('active', next===x);
+            });
+            refreshMatch(rk, mi);
+            refreshScoreboard();
+          });
+          btns.appendChild(btn);
+        });
+        row.appendChild(btns);
+        panel.appendChild(row);
+      }
+      if (cfg.beer) panel.appendChild(buildBeerSection(rk, mi));
+    }
+
+    mh.addEventListener('click', (e) => {
+      if(e.target.tagName==='INPUT'||e.target.classList.contains('beer-check-btn')) return;
+      panel.classList.toggle('open');
+      const chev = document.getElementById(`chev-${rk}-${mi}`);
+      if(chev) chev.textContent = panel.classList.contains('open') ? '▲' : '▼';
+    });
+
+    card.appendChild(mh);
+    card.appendChild(panel);
+    container.appendChild(card);
+  }
+}
+
+Object.keys(ROUNDS).forEach(rk => buildRound(rk));
+refreshScoreboard();
+</script>
+</body>
+</html>
